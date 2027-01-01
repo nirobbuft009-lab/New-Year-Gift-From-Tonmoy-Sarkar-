@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>A Little Gift for You — New Year 2027</title>
+<meta name="description" content="Someone has a special New Year 2027 gift for you. Enter your secret code to unlock your personal message.">
+<meta property="og:title" content="A Little Gift for You — New Year 2027">
+<meta property="og:description" content="Enter your secret code and discover a message made just for you.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070B14'/%3E%3Cpath d='M8 14h16v12H8z' fill='%23D9B672'/%3E%3Cpath d='M7 10h18l-2 4H9z' fill='%23EFE0BE'/%3E%3Cpath d='M16 10v16' stroke='%23070B14' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Albert+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#D9B672;--gold-bright:#F2DFAE;--ink:#EFEAD9;--muted:#8B93A7;--bad:#E08A8A;--panel:rgba(18,26,46,.55);--panel-line:rgba(217,182,114,.18);--glow:rgba(217,182,114,.45)}
+body[data-theme="midnight"]{--gold:#D9B672;--gold-bright:#F2DFAE;--panel-line:rgba(217,182,114,.18);--glow:rgba(217,182,114,.45);--bgA:#101A30}
+body[data-theme="aurora"]{--gold:#9ED8C5;--gold-bright:#DFF7EE;--panel-line:rgba(158,216,197,.22);--glow:rgba(158,216,197,.4);--bgA:#0E2A2E}
+body[data-theme="rose"]{--gold:#E7A58F;--gold-bright:#FFE3D6;--panel-line:rgba(231,165,143,.24);--glow:rgba(231,165,143,.4);--bgA:#2A1420}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:radial-gradient(1200px 800px at 50% -10%,var(--bgA,#101A30) 0%,#070B14 62%);color:var(--ink);font-family:"Albert Sans",sans-serif;font-weight:300;min-height:100dvh;overflow-x:hidden;transition:background 1s}
+#sky,#fx{position:fixed;inset:0;pointer-events:none}
+#sky{z-index:0}#fx{z-index:30}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:48px 22px 70px;min-height:100dvh;display:flex;flex-direction:column;justify-content:center}
+main.wide{max-width:640px}
+h1{font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.9rem,6.5vw,2.7rem);line-height:1.18;text-align:center;white-space:pre-line}
+.sub{text-align:center;color:var(--muted);margin:16px auto 0;max-width:38ch;line-height:1.6}
+.countdown{text-align:center;color:var(--gold-bright);font-size:.92rem;letter-spacing:.04em;margin-bottom:20px;border:1px solid var(--panel-line);border-radius:999px;padding:9px 16px;background:var(--panel)}
+.glass{background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--panel-line);border-radius:18px;padding:26px 22px;margin-top:34px}
+.field{width:100%;background:rgba(7,11,20,.6);border:1px solid rgba(217,182,114,.3);border-radius:12px;color:var(--ink);font:inherit;font-size:1.02rem;padding:14px 16px;letter-spacing:.14em;text-align:center;outline:none;transition:border-color .25s,box-shadow .25s}
+.field:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--glow)}
+.field::placeholder{color:#5A637A}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:none;cursor:pointer;font:inherit;font-weight:500;border-radius:12px;padding:14px 22px;transition:transform .18s;text-decoration:none}
+.btn:focus-visible,.atab:focus-visible,.reaction:focus-visible,.star-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn-gold{width:100%;margin-top:14px;background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#241A08;font-size:1.02rem;box-shadow:0 6px 24px -6px var(--glow)}
+.btn-gold:hover{transform:translateY(-1px)}
+.btn-gold:disabled{opacity:.65;transform:none;cursor:wait}
+.btn-quiet{background:transparent;border:1px solid var(--panel-line);color:var(--ink)}
+.btn-quiet:hover{border-color:var(--gold)}
+.btn-ghost{background:transparent;color:var(--muted);border:none;padding:10px;font-size:.9rem}
+.btn-ghost:hover{color:var(--gold-bright)}
+.err{display:none;margin-top:14px;text-align:center;color:var(--bad);font-size:.92rem;line-height:1.55}
+.err.show{display:block}
+.okmsg{display:none;margin-top:14px;text-align:center;color:#9BD8A8;font-size:.95rem;line-height:1.6;border:1px solid rgba(155,216,168,.3);border-radius:12px;padding:14px}
+.okmsg.show{display:block}
+.note{margin-top:14px;text-align:center;color:var(--muted);font-size:.8rem;line-height:1.55}
+.check{display:flex;align-items:flex-start;gap:10px;margin-top:16px;color:var(--muted);font-size:.84rem;line-height:1.5;cursor:pointer}
+.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--gold);flex:none}
+.footer{position:relative;z-index:1;text-align:center;color:#5A637A;font-size:.75rem;padding:0 22px 22px;line-height:1.6}
+.footer a{color:#6E7790;text-decoration:none;border-bottom:1px dotted #6E7790}
+.giftwrap{display:flex;justify-content:center;margin:38px 0 4px}
+.giftwrap .gift{width:150px;height:136px;cursor:pointer}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.giftwrap.idle .gift{animation:floaty 3.8s ease-in-out infinite}
+@keyframes shakeit{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.5deg)}75%{transform:rotate(2.5deg)}}
+.giftwrap.shaking .gift{animation:shakeit .18s infinite}
+#giftLid{transform-box:fill-box;transform-origin:12% 92%;transition:transform 1s cubic-bezier(.6,-.25,.7,.08)}
+.gift.open #giftLid{transform:translate(-16px,-30px) rotate(-24deg)}
+#giftGlow{opacity:0;transition:opacity 1s}
+.gift.open #giftGlow{opacity:.9}
+@keyframes fadein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#revealView .inner{animation:fadein .8s}
+.to{font-family:Fraunces,serif;text-align:center;color:var(--gold-bright);font-size:1.05rem;letter-spacing:.05em}
+.r-emoji{text-align:center;font-size:2.2rem;margin-bottom:8px}
+h2.title{font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.55rem,5.5vw,2.15rem);line-height:1.28;text-align:center;margin-top:8px}
+.msg{margin-top:20px;line-height:1.85;font-size:1.02rem;text-align:center}
+.msg p{margin-bottom:14px;overflow-wrap:break-word}
+.giftmedia{text-align:center;margin-top:6px}
+.giftmedia img{max-width:100%;border-radius:14px;border:1px solid var(--panel-line);margin-bottom:16px}
+.giftmedia a{display:inline-block;color:#241A08;background:linear-gradient(180deg,var(--gold-bright),var(--gold));font-weight:500;text-decoration:none;border-radius:12px;padding:12px 20px}
+.reaction-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start}
+.reaction{background:rgba(7,11,20,.6);border:1px solid var(--panel-line);border-radius:999px;padding:9px 14px;color:var(--ink);font:inherit;font-size:.88rem;cursor:pointer}
+.reaction.sel{border-color:var(--gold);background:var(--glow)}
+.stars{display:flex;gap:4px}
+.star-btn{background:none;border:none;font-size:1.6rem;line-height:1;cursor:pointer;color:#3A4358;padding:2px}
+.star-btn.lit{color:var(--gold-bright)}
+.sharebar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.music-btn{position:fixed;top:16px;right:16px;z-index:40;width:42px;height:42px;border-radius:50%;background:var(--panel);border:1px solid var(--panel-line);color:var(--gold);cursor:pointer;font-size:1rem;display:none;align-items:center;justify-content:center}
+.music-btn.show{display:flex}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#1A2440;border:1px solid var(--panel-line);color:var(--ink);padding:12px 20px;border-radius:12px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:60;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.atabs{display:flex;gap:6px;margin:20px 0 0;flex-wrap:wrap}
+.atab{background:transparent;border:1px solid transparent;color:var(--muted);font:inherit;padding:9px 14px;border-radius:10px;cursor:pointer}
+.atab.sel{color:var(--gold-bright);border-color:var(--panel-line);background:var(--glow)}
+.apage{display:none}.apage.show{display:block;animation:fadein .4s}
+.gcard{background:var(--panel);border:1px solid var(--panel-line);border-radius:14px;padding:16px;margin-top:12px;backdrop-filter:blur(12px)}
+.gcard .row1{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.gcard .code{font-weight:600;letter-spacing:.08em;color:var(--gold-bright);overflow-wrap:anywhere}
+.badge{font-size:.72rem;padding:3px 9px;border-radius:999px;border:1px solid var(--panel-line);color:var(--muted);white-space:nowrap}
+.badge.live{color:#9BD8A8;border-color:rgba(155,216,168,.35)}
+.gcard .meta{color:var(--muted);font-size:.82rem;margin-top:6px;line-height:1.55}
+.gcard .msgprev{font-size:.9rem;margin-top:8px;line-height:1.6;white-space:pre-wrap;max-height:70px;overflow:hidden}
+.gactions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.gactions button{background:transparent;border:1px solid var(--panel-line);color:var(--ink);font:inherit;font-size:.8rem;padding:7px 12px;border-radius:9px;cursor:pointer}
+.gactions button:hover{border-color:var(--gold);color:var(--gold-bright)}
+.gactions button.danger{color:var(--bad)}
+.form label{display:block;color:var(--muted);font-size:.85rem;margin:14px 0 6px}
+.form textarea{min-height:130px;resize:vertical;text-align:left;letter-spacing:normal;line-height:1.6}
+.form .check{color:var(--ink);font-size:.92rem;align-items:center}
+.form .check input{margin-top:0}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.stat{background:var(--panel);border:1px solid var(--panel-line);border-radius:14px;padding:16px}
+.stat b{display:block;font-family:Fraunces,serif;font-weight:400;font-size:1.65rem;color:var(--gold-bright)}
+.stat span{color:var(--muted);font-size:.8rem}
+.resp{border-left:2px solid var(--panel-line);padding:10px 14px;margin-top:12px}
+.resp .who{color:var(--gold-bright);font-size:.88rem}
+.resp .what{font-size:.92rem;margin-top:4px;line-height:1.6;white-space:pre-wrap;overflow-wrap:break-word}
+.resp .when{color:var(--muted);font-size:.75rem;margin-top:4px}
+.searchbox{margin-top:14px;text-align:left;letter-spacing:normal}
+.small{font-size:.82rem;color:var(--muted);line-height:1.65;margin-top:10px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h3.ah{font-family:Fraunces,serif;font-weight:300;font-size:1.3rem;margin-top:26px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:.82rem;color:var(--muted)}
+.bar-row .lbl{width:96px;flex:none}
+.bar-track{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar-fill{height:100%;background:var(--gold);border-radius:99px}
+details{margin-top:14px}
+details summary{cursor:pointer;color:var(--gold-bright);font-size:.9rem}
+pre.gs{background:rgba(7,11,20,.75);border:1px solid var(--panel-line);border-radius:12px;padding:14px;font-size:.72rem;line-height:1.55;overflow:auto;max-height:340px;margin-top:12px;white-space:pre;text-align:left}
+@media (max-width:380px){.glass{padding:20px 16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body data-theme="midnight">
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<button class="music-btn" id="musicBtn" type="button" aria-label="Play or pause background music">♪</button>
+<audio id="musicAudio" loop preload="none"></audio>
+
+<main id="publicView">
+  <section id="homeView">
+    <div class="countdown" id="countdownBox" hidden></div>
+    <h1 id="siteHeading">Someone Has a Special New Year Gift for You ✨</h1>
+    <p class="sub" id="siteSub">Enter your secret code and discover a message made just for you.</p>
+    <div class="giftwrap idle" id="giftWrap">
+      <svg class="gift" id="giftSvg" viewBox="0 0 200 185" role="img" aria-label="A wrapped gift box" tabindex="0">
+        <defs>
+          <linearGradient id="goldA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8CF97"/><stop offset="1" stop-color="#A8853F"/></linearGradient>
+          <linearGradient id="goldB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6A45C"/><stop offset="1" stop-color="#7E652C"/></linearGradient>
+          <radialGradient id="glowG"><stop offset="0" stop-color="#F2DFAE" stop-opacity=".55"/><stop offset="1" stop-color="#F2DFAE" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle id="giftGlow" cx="100" cy="78" r="78" fill="url(#glowG)"/>
+        <ellipse cx="100" cy="168" rx="62" ry="9" fill="rgba(0,0,0,.4)"/>
+        <g id="giftBody">
+          <rect x="45" y="86" width="110" height="78" rx="8" fill="url(#goldB)"/>
+          <rect x="92" y="86" width="16" height="78" fill="#F2DFAE"/>
+        </g>
+        <g id="giftLid">
+          <rect x="35" y="58" width="130" height="30" rx="7" fill="url(#goldA)"/>
+          <rect x="92" y="58" width="16" height="30" fill="#F2DFAE"/>
+          <ellipse cx="86" cy="50" rx="15" ry="10" fill="none" stroke="#F2DFAE" stroke-width="5" transform="rotate(-24 86 50)"/>
+          <ellipse cx="114" cy="50" rx="15" ry="10" fill="none" stroke="#F2DFAE" stroke-width="5" transform="rotate(24 114 50)"/>
+          <rect x="94" y="46" width="12" height="12" rx="3" fill="#D9B672"/>
+        </g>
+      </svg>
+    </div>
+    <form class="glass" id="codeForm" novalidate>
+      <input class="field" id="codeInput" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ENTER YOUR SECRET CODE" aria-label="Secret gift code" maxlength="60">
+      <label class="check" for="consent">
+        <input type="checkbox" id="consent">
+        <span>I agree to anonymous visit logging (device type and session only, no location) and to saving my reply if I send one.</span>
+      </label>
+      <button class="btn btn-gold" id="unlockBtn" type="submit"><span id="unlockLbl">Unlock My Gift</span></button>
+      <p class="err" id="codeErr" role="alert"></p>
+      <p class="note">Codes are not case-sensitive — LOVE2027 and love2027 are the same.</p>
+    </form>
+  </section>
+
+  <section id="revealView" hidden>
+    <div class="inner" id="revealInner">
+      <p class="livepill off" id="livePill"><i></i><span id="livePillTxt">Saved on this device</span></p>
+      <div class="r-emoji" id="rEmoji">🎁</div>
+      <p class="to" id="rTo"></p>
+      <h2 class="title" id="rTitle" tabindex="-1"></h2>
+      <div class="giftmedia" id="rMedia"></div>
+      <div class="msg" id="rMsg"></div>
+      <div class="glass" id="respondCard">
+        <h3 class="ah" style="margin-top:0;font-size:1.15rem">Send a reply</h3>
+        <form class="form" id="respForm" novalidate>
+          <label for="vName">Your name (optional)</label>
+          <input class="field" id="vName" style="text-align:left;letter-spacing:normal" maxlength="60" placeholder="Your name">
+          <label for="vMsg">Your reply</label>
+          <textarea class="field" id="vMsg" maxlength="1500" placeholder="Write something back…" required></textarea>
+          <label>How did it feel?</label>
+          <div class="reaction-row" id="reactRow" role="radiogroup" aria-label="Emoji reaction"></div>
+          <label>Rate this gift (optional)</label>
+          <div class="stars" id="rateRow" role="radiogroup" aria-label="Rating out of five"></div>
+          <button class="btn btn-gold" type="submit" id="respBtn"><span id="respLbl">Send reply</span></button>
+          <p class="err" id="respErr" role="alert"></p>
+          <p class="okmsg" id="respSuccess" role="status"></p>
+          <p class="note" id="respPending" hidden>Saved on this device — the cloud copy is queued and will retry automatically. Nothing is lost.</p>
+        </form>
+      </div>
+      <div class="sharebar">
+        <button class="btn btn-quiet" id="copyLinkBtn" type="button">Copy gift link</button>
+        <button class="btn btn-quiet" id="waBtn" type="button">Share on WhatsApp</button>
+        <button class="btn btn-ghost" id="againBtn" type="button">Read again</button>
+      </div>
+      <p class="footer" style="padding:18px 0 0"><a href="#" id="anotherBtn">Unlock another code</a></p>
+    </div>
+  </section>
+</main>
+<p class="footer" id="publicFooter">Privacy: we save only the code entered, an anonymous session id, device type, and your reply if you send one. No account, no location tracking. · <a href="#admin" id="adminLink">Admin</a></p>
+
+<div id="adminView" hidden>
+  <main class="wide">
+    <div class="topbar">
+      <h1 style="text-align:left;font-size:1.55rem">Gift admin</h1>
+      <span class="badge" id="modeBadge">Standalone mode</span>
+    </div>
+    <div class="topbar" style="margin-top:8px">
+      <span class="small" style="margin-top:0">Manage codes, messages and replies from your phone.</span>
+      <span>
+        <button class="btn btn-ghost" id="signOutBtn" type="button" hidden>Sign out</button>
+        <button class="btn btn-ghost" id="backBtn" type="button">Back to site</button>
+      </span>
+    </div>
+
+    <div id="loginWrap" class="glass form">
+      <label for="adminPass">Admin password</label>
+      <input class="field" id="adminPass" type="password" style="text-align:left;letter-spacing:normal" placeholder="Password" autocomplete="current-password">
+      <button class="btn btn-gold" id="loginBtn" type="button"><span>Sign in</span></button>
+      <p class="err" id="loginErr" role="alert"></p>
+      <p class="small">Standalone preview password is <b>admin2027</b> — change it in Settings immediately after signing in. When the Apps Script endpoint is connected, every event also carries your shared secret key and is validated server-side before anything is written to Google Sheets.</p>
+    </div>
+
+    <div id="adminPanel" hidden>
+      <nav class="atabs" aria-label="Admin sections">
+        <button class="atab sel" data-p="pCodes" type="button">Gift codes</button>
+        <button class="atab" data-p="pNew" type="button">New / edit</button>
+        <button class="atab" data-p="pResp" type="button">Replies</button>
+        <button class="atab" data-p="pStats" type="button">Stats</button>
+        <button class="atab" data-p="pSet" type="button">Settings</button>
+      </nav>
+
+      <div class="apage show" id="pCodes">
+        <input class="field searchbox" id="codeSearch" placeholder="Search codes, recipients, titles…" aria-label="Search codes">
+        <div id="codeList"></div>
+      </div>
+
+      <div class="apage" id="pNew">
+        <form class="form glass" id="giftForm" style="margin-top:14px" novalidate>
+          <input type="hidden" id="gfId">
+          <label for="gfCode">Secret code *</label>
+          <input class="field" id="gfCode" style="text-align:left;letter-spacing:.1em" placeholder="LOVE2027" maxlength="40" required>
+          <label for="gfName">Recipient name (optional)</label>
+          <input class="field" id="gfName" style="text-align:left;letter-spacing:normal" placeholder="e.g. Ayesha" maxlength="60">
+          <label for="gfTitle">Message title</label>
+          <input class="field" id="gfTitle" style="text-align:left;letter-spacing:normal" placeholder="Happy New Year 2027, My Special Person! ❤️" maxlength="140">
+          <label for="gfMsg">Personal message *</label>
+          <textarea class="field" id="gfMsg" placeholder="Write the message they will see…" required maxlength="4000"></textarea>
+          <label for="gfEmoji">Emoji shown above the title (optional)</label>
+          <input class="field" id="gfEmoji" style="text-align:left;letter-spacing:normal" placeholder="🎁" maxlength="8">
+          <label for="gfImg">Image URL (optional)</label>
+          <input class="field" id="gfImg" style="text-align:left;letter-spacing:normal" placeholder="https://…">
+          <label for="gfVid">Video link (optional)</label>
+          <input class="field" id="gfVid" style="text-align:left;letter-spacing:normal" placeholder="https://…">
+          <label for="gfTheme">Background theme</label>
+          <select class="field" id="gfTheme" style="text-align:left;letter-spacing:normal">
+            <option value="midnight">Midnight gold</option>
+            <option value="aurora">Aurora</option>
+            <option value="rose">Rose gold</option>
+          </select>
+          <label for="gfAliases">Old codes / aliases (optional, comma separated — these keep working after a code change)</label>
+          <input class="field" id="gfAliases" style="text-align:left;letter-spacing:.06em" placeholder="OLDLOVE2026, VIP1">
+          <label for="gfExp">Expires on (optional)</label>
+          <input class="field" id="gfExp" type="date" style="text-align:left;letter-spacing:normal">
+          <label for="gfMax">Maximum views (0 = unlimited)</label>
+          <input class="field" id="gfMax" type="number" min="0" max="100000" step="1" value="0" style="text-align:left;letter-spacing:normal">
+          <label class="check"><input type="checkbox" id="gfActive" checked> Active (code works)</label>
+          <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
+            <button class="btn btn-gold" type="submit" style="flex:1;margin-top:0"><span id="gfLbl">Save gift</span></button>
+            <button class="btn btn-quiet" type="button" id="gfCancel">Cancel</button>
+          </div>
+          <p class="err" id="gfErr" role="alert"></p>
+        </form>
+      </div>
+
+      <div class="apage" id="pResp">
+        <input class="field searchbox" id="respSearch" placeholder="Search replies by code, name or text…" aria-label="Search replies">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+          <button class="btn btn-quiet" id="csvBtn" type="button">Download replies as CSV</button>
+          <span class="small" id="respCount" style="margin-top:6px"></span>
+        </div>
+        <div id="respList"></div>
+      </div>
+
+      <div class="apage" id="pStats">
+        <div class="statgrid">
+          <div class="stat"><b id="stCodes">0</b><span>Gift codes</span></div>
+          <div class="stat"><b id="stUnlocks">0</b><span>Successful unlocks</span></div>
+          <div class="stat"><b id="stInvalid">0</b><span>Invalid attempts</span></div>
+          <div class="stat"><b id="stResp">0</b><span>Visitor replies</span></div>
+        </div>
+        <h3 class="ah">Most opened gifts</h3>
+        <div id="topCodes" class="small">No unlocks yet.</div>
+        <h3 class="ah">Daily unlocks — last 7 days</h3>
+        <div id="dailyChart"></div>
+        <h3 class="ah">Cloud recording queue</h3>
+        <p class="small" id="queueNote">No events waiting.</p>
+      </div>
+
+      <div class="apage" id="pSet">
+        <form class="form glass" id="setForm" style="margin-top:14px" novalidate>
+          <label for="stApi">Google Apps Script Web App URL (cloud mode)</label>
+          <input class="field" id="stApi" style="text-align:left;letter-spacing:normal" placeholder="https://script.google.com/macros/s/…/exec">
+          <label for="stAdminKey">Shared secret key (must match ADMIN_KEY in the script)</label>
+          <input class="field" id="stAdminKey" type="password" style="text-align:left;letter-spacing:normal" autocomplete="off">
+          <label for="stSite">Website title</label>
+          <input class="field" id="stSite" style="text-align:left;letter-spacing:normal">
+          <label for="stHead">Homepage heading</label>
+          <textarea class="field" id="stHead" style="min-height:70px"></textarea>
+          <label for="stSub">Homepage subtitle</label>
+          <textarea class="field" id="stSub" style="min-height:60px"></textarea>
+          <label for="stInactive">Message shown for inactive / expired codes</label>
+          <textarea class="field" id="stInactive" style="min-height:60px"></textarea>
+          <label for="stMusic">Background music URL (optional — visitor presses play, never autoplays)</label>
+          <input class="field" id="stMusic" style="text-align:left;letter-spacing:normal" placeholder="https://…/song.mp3">
+          <label for="stCountdown">Countdown target (optional, e.g. 2027-01-01T00:00:00)</label>
+          <input class="field" id="stCountdown" style="text-align:left;letter-spacing:normal" placeholder="2027-01-01T00:00:00">
+          <label for="stPass">New admin password (leave blank to keep current)</label>
+          <input class="field" id="stPass" type="password" style="text-align:left;letter-spacing:normal" autocomplete="new-password">
+          <button class="btn btn-gold" type="submit" style="margin-top:18px"><span id="setLbl">Save settings</span></button>
+          <p class="err" id="setErr" role="alert"></p>
+          <p class="okmsg" id="setOk" role="status"></p>
+        </form>
+
+        <div class="glass" style="margin-top:14px">
+          <h3 class="ah" style="margin-top:0">Google Sheets backend — one-time setup</h3>
+          <p class="small">Step 1: open script.google.com, create a new project, delete the default code, and paste the script below. Step 2: change ADMIN_KEY to a long random secret, then Deploy → Web app → Execute as “Me”, Access “Anyone”. Step 3: copy the Web App URL into the settings above together with the same secret. The script creates the spreadsheet <b>New Year 2027 — Gift Website Responses</b> in your Google Drive on its first event and records access, replies, admin actions and analytics into separate worksheets. Until you connect it, everything is stored on this device only and exported backups remain available below.</p>
+          <details>
+            <summary>Show the Apps Script code (Code.gs)</summary>
+            <pre class="gs" id="gsPre">Loading…</pre>
+            <button class="btn btn-quiet" id="copyGsBtn" type="button" style="margin-top:12px">Copy script</button>
+          </details>
+        </div>
+
+        <div class="glass" style="margin-top:14px">
+          <h3 class="ah" style="margin-top:0">Backup</h3>
+          <p class="small">Export or import every code, reply and log as one JSON file. Export before any big change.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+            <button class="btn btn-quiet" type="button" id="exportBtn">Export backup</button>
+            <button class="btn btn-quiet" type="button" id="importBtn">Import backup</button>
+            <input type="file" id="importFile" accept=".json,application/json" hidden>
+            <button class="btn btn-ghost" type="button" id="resetBtn" style="color:var(--bad)">Reset demo data</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<p class="footer" id="adminFooter" hidden>A Little Gift for You — New Year 2027 · Admin changes save instantly and appear for new visitors right away.</p>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="text/plain" id="gsSnippetSrc">
+/* New Year 2027 Gift Website — Google Apps Script backend (Code.gs)
+   1. Paste this into a new Apps Script project.
+   2. Set ADMIN_KEY below to a long random secret (keep it private).
+   3. Deploy > Web app: Execute as "Me", Access "Anyone".
+   4. Put the Web App URL + the same secret into the site admin Settings.
+   The spreadsheet is created in YOUR Drive root on the first event. */
+const ADMIN_KEY = "PUT_A_LONG_RANDOM_SECRET_HERE";
+const SS_NAME = "New Year 2027 — Gift Website Responses";
+const HEADERS = {
+  "Code Access Records": ["Timestamp","Secret code entered","Validation status","Message ID","Recipient name","Gift revealed","Session ID","Device","Browser"],
+  "Visitor Responses": ["Timestamp","Response ID","Secret code","Message ID","Visitor name","Response","Emoji reaction","Rating","Submission status"],
+  "Admin Activity": ["Timestamp","Admin action","Message ID","Code","Change description"],
+  "Website Analytics": ["Generated at","Total visits","Successful unlocks","Invalid attempts","Total responses","Most popular code","Daily trend (last 7 days)"]
+};
+function doPost(e) {
+  try {
+    const d = JSON.parse(e.postData.contents);
+    if (d.key !== ADMIN_KEY) return jsonOut({ok:false,error:"unauthorized"});
+    const ss = getSS_();
+    if (d.type === "access") {
+      appendRow_(ss, "Code Access Records", [d.timestamp||new Date().toISOString(), d.codeEntered||"", d.status||"", d.giftId||"", d.recipientName||"", d.success ? "Yes" : "No", d.sessionId||"", d.device||"", d.browser||""]);
+    } else if (d.type === "response") {
+      appendRow_(ss, "Visitor Responses", [d.timestamp||new Date().toISOString(), d.id||"", d.code||"", d.giftId||"", d.visitorName||"", d.response||"", d.reaction||"", d.rating||"", d.status||"saved"]);
+    } else if (d.type === "admin") {
+      appendRow_(ss, "Admin Activity", [d.timestamp||new Date().toISOString(), d.action||"", d.giftId||"", d.code||"", d.description||""]);
+      if (d.action === "rebuild_analytics") buildAnalytics_(ss);
+    }
+    return jsonOut({ok:true});
+  } catch (err) {
+    return jsonOut({ok:false,error:String(err)});
+  }
+}
+function getSS_() {
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty("SS_ID");
+  if (id) return SpreadsheetApp.openById(id);
+  const ss = SpreadsheetApp.create(SS_NAME);
+ props.setProperty("SS_ID", ss.getId());
+  return ss;
+}
+function sheet_(ss, name) {
+  let sh = ss.getSheetByName(name);
+  if (!sh) sh = ss.insertSheet(name);
+  if (sh.getLastRow() === 0) sh.appendRow(HEADERS[name]);
+  return sh;
+}
+function appendRow_(ss, name, row) { sheet_(ss, name).appendRow(row); }
+function buildAnalytics_(ss) {
+  const access = sheet_(ss,"Code Access Records").getDataRange().getValues().slice(1);
+  const resps = sheet_(ss,"Visitor Responses").getDataRange().getValues().slice(1);
+  let ok = 0, bad = 0; const perCode = {}, perDay = {};
+  access.forEach(function(r){
+    const status = String(r[2]||"");
+    if (status === "success") { ok++; const c = String(r[1]||"?"); perCode[c] = (perCode[c]||0)+1; }
+    if (status === "invalid") bad++;
+    const day = String(r[0]||"").slice(0,10); if (day) perDay[day] = (perDay[day]||0)+1;
+  });
+  let top = "—", topN = 0;
+  Object.keys(perCode).forEach(function(k){ if (perCode[k] > topN) { topN = perCode[k]; top = k; } });
+  const trend = Object.keys(perDay).sort().slice(-7).map(function(k){ return k + ": " + perDay[k]; }).join(" | ");
+  appendRow_(ss, "Website Analytics", [new Date().toISOString(), access.length, ok, bad, resps.length, top, trend]);
+}
+function jsonOut(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+</script>
+<script>
+"use strict";
+const $ = function(id){ return document.getElementById(id); };
+const KEYS = { codes:"ny27_codes_v1", responses:"ny27_responses_v1", logs:"ny27_logs_v1", settings:"ny27_settings_v1", outbox:"ny27_outbox_v1" };
+const memStore = {};
+function storeGet(k){ try { return localStorage.getItem(k); } catch(e){ return Object.prototype.hasOwnProperty.call(memStore,k) ? memStore[k] : null; } }
+function storeSet(k,v){ memStore[k]=v; try { localStorage.setItem(k,v); } catch(e){} }
+function storeDel(k){ delete memStore[k]; try { localStorage.removeItem(k); } catch(e){} }
+function parseJSON(raw, fallback){ if(!raw) return fallback; try { const v=JSON.parse(raw); return v==null?fallback:v; } catch(e){ return fallback; } }
+function uid(){ if(window.crypto && crypto.randomUUID){ try { return crypto.randomUUID(); } catch(e){} } return "id-"+Date.now()+"-"+Math.random().toString(36).slice(2,10); }
+function nowISO(){ return new Date().toISOString(); }
+function normalizeCode(s){ return String(s==null?"":s).trim().toUpperCase().replace(/\s+/g,""); }
+function isReducedMotion(){ return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+
+let sessionId = "";
+try { sessionId = sessionStorage.getItem("ny27_session") || ""; } catch(e){}
+if(!sessionId){ sessionId = uid(); try { sessionStorage.setItem("ny27_session", sessionId); } catch(e){} }
+
+const DEFAULT_SETTINGS = {
+  apiUrl:"", adminKey:"", adminPassword:"admin2027",
+  siteTitle:"A Little Gift for You — New Year 2027",
+  heading:"Someone Has a Special\nNew Year Gift for You ✨",
+  subtitle:"Enter your secret code and discover a message made just for you.",
+  inactiveMessage:"This gift is no longer available. Please check with the person who sent it to you.",
+  musicUrl:"", countdownTo:""
+};
+
+/* ---------- Built-in gifts (data-driven) ---------- */
+const BUILTIN_GIFTS = [
+  { code:"KD251SEC1", title:"Happy New Year Gift",
+    message:"Happy new year 2027. And here is your gift.\n\nYour gift is 3rd CT\n\nDate : 05/01/2027\n\nTopic: Cam Calculation and Conceptual Questions\n\nDon't forget to smile. Keep smiling and Best of luck for this new year❤️" },
+  { code:"KD251SEC2", title:"Happy New Year Gift",
+    message:"Happy new year 2027. And here is your gift.\n\nYour gift is 3rd CT\n\nDate : 05/01/2027\n\nTopic: Cam Calculation and Conceptual Questions\n\nDon't forget to smile. Keep smiling and Best of luck for this new year❤️" },
+  { code:"KD242SEC1", title:"Happy New Year Gift",
+    message:"Happy new year 2027. And here is your gift.\n\nYour gift is 3rd CT\n\nDate : 04/01/2027\n\nTopic: Cam Calculation and Design motifs in jacquard\n\nDon't forget to smile. Keep smiling and Best of luck for this new year❤️" },
+  { code:"KD242SEC2", title:"Happy New Year Gift",
+    message:"Happy new year 2027. And here is your gift.\n\nYour gift is 3rd CT\n\nDate : 04/01/2027\n\nTopic: Cam Calculation and Design motifs in jacquard\n\nDon't forget to smile. Keep smiling and Best of luck for this new year❤️" },
+  { code:"DP252SEC1", title:"New Year Gift",
+    message:"Happy new year 2027. And here is your gift.\n\nYour gift is 2nd CT\n\nDate : 07/01/2027\n\nTopic: Screen Printing & Special Finish\n\nDon't forget to smile. Keep smiling and Best of luck for this new year❤️" },
+  { code:"DP252SEC2", title:"New Year Gift",
+    message:"Happy new year 2027. And here is your gift.\n\nYour gift is 2nd CT\n\nDate : 06/01/2027\n\nTopic: Screen Printing & Special Finish\n\nDon't forget to smile. Keep smiling and Best of luck for this new year❤️" },
+  { code:"FYF261SEC1", title:"New Year Gift",
+    message:"Happy new year 2027. And here is your gift.\n\nYour gift is 3rd CT\n\nDate : 04/01/2027\n\nTopic: Yarn Count Math\n\nDon't forget to smile. Keep smiling and Best of luck for this new year❤️" },
+  { code:"FYF261SEC2", title:"New Year Gift",
+    message:"Happy new year 2027. And here is your gift.\n\nYour gift is 3rd CT\n\nDate : 07/01/2027\n\nTopic: Yarn Count Math\n\nDon't forget to smile. Keep smiling and Best of luck for this new year❤️" }
+];
+function builtinGift(def){
+  const t = nowISO();
+  return {
+    id:uid(), codeDisplay:def.code, codeNorm:normalizeCode(def.code), recipientName:"",
+    title:def.title, message:def.message, emoji:"🎁", imageUrl:"", videoUrl:"",
+    theme:"midnight", aliases:[], active:true, expiresAt:"", maxViews:0,
+    views:0, createdAt:t, updatedAt:t
+  };
+}
+function seedCodes(){
+  const t = nowISO();
+  function mk(code, recipient, title, emoji, message){
+    return { id:uid(), codeDisplay:code, codeNorm:normalizeCode(code), recipientName:recipient, title:title, message:message, emoji:emoji,
+      imageUrl:"", videoUrl:"", theme:"midnight", aliases:[], active:true, expiresAt:"", maxViews:0, views:0, createdAt:t, updatedAt:t };
+  }
+  const builtins = BUILTIN_GIFTS.map(builtinGift);
+  return builtins.concat([
+    mk("LOVE2027","","Happy New Year 2027, My Special Person! ❤️","❤️","As this beautiful new year begins, I want you to know how much happiness you bring into my life.\n\nMay 2027 bring you endless smiles, wonderful memories, and everything your heart wishes for. Thank you for making ordinary days feel special — here is to a year full of love, laughter, and us."),
+    mk("FRIEND2027","","Happy New Year 2027, True Friend! 🎉","🥹","A new year, and I am so grateful that you are in it.\n\nThank you for every laugh, every late-night talk, and every time you showed up when it mattered. May 2027 give you back all the kindness you give to everyone around you."),
+    mk("FAMILY2027","","Happy New Year 2027, Dear Family! 🏡","💖","As we step into 2027, my heart is full of gratitude for this family.\n\nMay this year bring health, peace, and many happy moments around the same table. Here is to more shared meals, more stories, and more years of being there for each other."),
+    mk("SPECIAL001","","A Little Surprise, Just for You ✨","🎁","This little gift exists for one reason: to remind you that you are appreciated more than words usually allow.\n\nI hope 2027 surprises you the way you surprise the people lucky enough to know you. Happy New Year — this one is going to be a good one."),
+    mk("HAPPY2027","","Happy New Year 2027! 🎉","🎆","Wishing you a brand new year filled with health, laughter, success, and moments you will talk about for years.\n\nMay every door you knock on in 2027 open for you. Happy New Year!")
+  ]);
+}
+
+let codes = [], responses = [], logs = [], outbox = [], settings = Object.assign({}, DEFAULT_SETTINGS);
+let currentGift = null, selectedReaction = "", selectedRating = 0, editingId = null, adminAuthed = false, toastTimer = null;
+
+function loadState(){
+  const c = parseJSON(storeGet(KEYS.codes), null);
+  codes = (Array.isArray(c) && c.length) ? c : seedCodes();
+  if(!Array.isArray(c)) saveCodes();
+  ensureBuiltinGift();
+  const r = parseJSON(storeGet(KEYS.responses), []);
+  responses = Array.isArray(r) ? r : [];
+  const l = parseJSON(storeGet(KEYS.logs), []);
+  logs = Array.isArray(l) ? l : [];
+  const s = parseJSON(storeGet(KEYS.settings), null);
+  settings = Object.assign({}, DEFAULT_SETTINGS, (s && typeof s==="object") ? s : {});
+  const o = parseJSON(storeGet(KEYS.outbox), []);
+  outbox = Array.isArray(o) ? o : [];
+}
+function saveCodes(){ storeSet(KEYS.codes, JSON.stringify(codes)); }
+
+const BUILTIN_FLAGS = ["ny27_builtin_kd251_v1","ny27_builtin_kd251sec2_kd242sec1_v1","ny27_builtin_v2"];
+function ensureBuiltinGift(){
+  const flag = "ny27_builtin_v2";
+  if(storeGet(flag) === "1") return;
+  let changed = false;
+  BUILTIN_GIFTS.forEach(function(def){
+    const norm = normalizeCode(def.code);
+    if(!codes.some(function(g){ return g.codeNorm === norm; })){
+      codes.push(builtinGift(def));
+      changed = true;
+    }
+  });
+  if(changed) saveCodes();
+  storeSet(flag, "1");
+}
+function saveResponses(){ storeSet(KEYS.responses, JSON.stringify(responses)); }
+function saveLogs(){ storeSet(KEYS.logs, JSON.stringify(logs)); }
+function saveSettings(){ storeSet(KEYS.settings, JSON.stringify(settings)); }
+function saveOutbox(){ storeSet(KEYS.outbox, JSON.stringify(outbox)); }
+try { adminAuthed = sessionStorage.getItem("ny27_admin")==="1"; } catch(e){}
+
+function deviceType(){ const ua = navigator.userAgent || ""; return /Android|iPhone|iPad|iPod|Mobile/i.test(ua) ? "Mobile" : (/Tablet|iPad/i.test(ua) ? "Tablet" : "Desktop"); }
+function browserType(){
+  const ua = navigator.userAgent || "";
+  if(/Edg\//.test(ua)) return "Edge";
+  if(/OPR\/|Opera/.test(ua)) return "Opera";
+  if(/Firefox\//.test(ua)) return "Firefox";
+  if(/Chrome\//.test(ua)) return "Chrome";
+  if(/Safari\//.test(ua)) return "Safari";
+  return "Other";
+}
+function findGift(norm){
+  norm = normalizeCode(norm);
+  if(!norm) return null;
+  for(const g of codes){
+    if(g.codeNorm===norm) return g;
+    const al = Array.isArray(g.aliases) ? g.aliases : [];
+    if(al.indexOf(norm)>=0) return g;
+  }
+  return null;
+}
+function giftUnavailableReason(g){
+  if(!g) return "invalid";
+  if(!g.active) return "inactive";
+  if(g.expiresAt){
+    const end = new Date(g.expiresAt + "T23:59:59");
+    if(!isNaN(end.getTime()) && end.getTime() < Date.now()) return "expired";
+  }
+  if(g.maxViews && Number(g.maxViews)>0 && (g.views||0) >= Number(g.maxViews)) return "limit";
+  return null;
+}
+function safeHttpUrl(s){
+  if(!s) return null;
+  try { const u = new URL(String(s).trim()); return (u.protocol==="https:"||u.protocol==="http:") ? u.href : null; } catch(e){ return null; }
+}
+function baseUrl(){ return location.href.split("?")[0].split("#")[0] || ""; }
+function giftLinkFor(g){ const code = g ? (g.codeDisplay || g.codeNorm || "") : ""; return baseUrl() + "?gift=" + encodeURIComponent(code); }
+function giftFromUrl(){
+  try {
+    const q = new URLSearchParams(location.search);
+    const c = q.get("gift") || q.get("code");
+    if(c) return c;
+    const h = location.hash || "";
+    let m = h.match(/gift=([^&\/]+)/);
+    if(m) return decodeURIComponent(m[1]);
+    m = h.match(/#\/gift\/([^/?#]+)/);
+    if(m) return decodeURIComponent(m[1]);
+  } catch(e){}
+  return "";
+}
+function setUrlGift(code){
+  try {
+    const url = new URL(location.href);
+    if(code){ url.searchParams.set("gift", code); } else { url.searchParams.delete("gift"); }
+    url.hash = "";
+    history.replaceState({}, "", url.toString());
+  } catch(e){}
+}
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+}
+async function copyText(text, msg){
+  try { await navigator.clipboard.writeText(text); toast(msg); return; }
+  catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly","");
+    ta.style.position="fixed"; ta.style.left="-9999px";
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch(err){}
+    ta.remove();
+    toast(ok ? msg : ("Copy this link: " + text));
+  }
+}
+function downloadFile(filename, text, mime){
+  const blob = new Blob([text], {type:mime});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 800);
+}
+
+/* ---------- Cloud events with offline queue ---------- */
+async function sendEvent(payload){
+  if(!settings.apiUrl) return true;
+  try {
+    await fetch(settings.apiUrl, { method:"POST", mode:"no-cors", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body:JSON.stringify(payload) });
+    return true;
+  } catch(e){
+    outbox.push({ payload:payload, queuedAt:nowISO() });
+    saveOutbox();
+    updateQueueNote();
+    return false;
+  }
+}
+function cloudEvent(type, data){
+  const payload = Object.assign({ type:type, timestamp:nowISO(), key:settings.adminKey||"", sessionId:sessionId, device:deviceType(), browser:browserType() }, data||{});
+  if(!settings.apiUrl) return Promise.resolve(true);
+  return sendEvent(payload);
+}
+async function processOutbox(){
+  if(!settings.apiUrl || !outbox.length){ updateQueueNote(); return; }
+  const items = outbox.slice();
+  outbox = []; saveOutbox();
+  let failed = false;
+  for(const item of items){
+    if(failed){ outbox.push(item); continue; }
+    try {
+      await fetch(settings.apiUrl, { method:"POST", mode:"no-cors", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body:JSON.stringify(item.payload) });
+    } catch(e){ failed = true; outbox.push(item); }
+  }
+  saveOutbox(); updateQueueNote();
+}
+function updateQueueNote(){
+  const el = $("queueNote");
+  if(el) el.textContent = outbox.length ? (outbox.length + " event(s) waiting to sync to Google Sheets. They retry automatically when you are back online.") : "No events waiting.";
+}
+function logAccess(status, gift, enteredNorm){
+  const entry = {
+    id:uid(), timestamp:nowISO(), codeEntered:enteredNorm || "", status:status,
+    giftId: gift ? gift.id : "", recipientName: gift ? (gift.recipientName||"") : "",
+    success: status==="success", sessionId:sessionId, device:deviceType(), browser:browserType()
+  };
+  logs.push(entry);
+  if(logs.length > 5000) logs = logs.slice(logs.length - 5000);
+  saveLogs();
+  return entry;
+}
+
+/* ---------- Stars + fireworks ---------- */
+const sky = $("sky"), fx = $("fx");
+const sctx = sky.getContext("2d"), fctx = fx.getContext("2d");
+let starList = [], fxParts = [], fxRunning = false;
+function sizeCanvases(){
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  [sky, fx].forEach(function(cv){
+    cv.width = Math.floor(window.innerWidth * dpr);
+    cv.height = Math.floor(window.innerHeight * dpr);
+    cv.style.width = window.innerWidth + "px";
+    cv.style.height = window.innerHeight + "px";
+  });
+  sctx.setTransform(dpr,0,0,dpr,0,0);
+  fctx.setTransform(dpr,0,0,dpr,0,0);
+  initStars(); drawStars(0);
+}
+function initStars(){
+  starList = [];
+  const n = Math.min(170, Math.floor(window.innerWidth * window.innerHeight / 9000));
+  for(let i=0;i<n;i++){
+    starList.push({ x:Math.random()*window.innerWidth, y:Math.random()*window.innerHeight, r:Math.random()*1.4+0.3, p:Math.random()*Math.PI*2, s:0.4+Math.random()*0.9 });
+  }
+}
+function drawStars(t){
+  sctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+  for(const st of starList){
+    const tw = isReducedMotion() ? 0.75 : (0.45 + 0.4*Math.sin(st.p + t*0.001*st.s));
+    sctx.globalAlpha = Math.max(0.12, tw);
+    sctx.fillStyle = "#EFEAD9";
+    sctx.beginPath(); sctx.arc(st.x, st.y, st.r, 0, Math.PI*2); sctx.fill();
+  }
+  sctx.globalAlpha = 1;
+}
+function starLoop(t){ drawStars(t); if(!isReducedMotion()) requestAnimationFrame(starLoop); }
+function burst(x, y, big){
+  if(isReducedMotion()) return;
+  const colors = ["#F2DFAE","#D9B672","#FFFFFF","#E8CF97","#9ED8C5","#E7A58F"];
+  const count = big ? 70 : 40;
+  for(let i=0;i<count;i++){
+    const a = Math.random()*Math.PI*2, sp = 1 + Math.random()*3.4;
+    fxParts.push({ x:x, y:y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 0.6, life:1, decay:0.008+Math.random()*0.014, r:1+Math.random()*2.2, c:colors[Math.floor(Math.random()*colors.length)] });
+  }
+  if(!fxRunning){ fxRunning = true; requestAnimationFrame(fxLoop); }
+}
+function fxLoop(){
+  fctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+  fxParts = fxParts.filter(function(p){ return p.life > 0; });
+  for(const p of fxParts){
+    p.x += p.vx; p.y += p.vy; p.vy += 0.035; p.vx *= 0.992; p.life -= p.decay;
+    fctx.globalAlpha = Math.max(0, p.life);
+    fctx.fillStyle = p.c;
+    fctx.beginPath(); fctx.arc(p.x, p.y, p.r, 0, Math.PI*2); fctx.fill();
+  }
+  fctx.globalAlpha = 1;
+  if(fxParts.length){ requestAnimationFrame(fxLoop); }
+  else { fxRunning = false; fctx.clearRect(0,0,window.innerWidth,window.innerHeight); }
+}
+function celebrate(){
+  if(isReducedMotion()) return;
+  const w = window.innerWidth, h = window.innerHeight;
+  burst(w*0.5, h*0.32, true);
+  setTimeout(function(){ burst(w*0.22, h*0.24, false); }, 220);
+  setTimeout(function(){ burst(w*0.78, h*0.27, false); }, 420);
+  setTimeout(function(){ burst(w*0.5, h*0.16, false); }, 640);
+}
+
+/* ---------- Public site ---------- */
+function applySettings(){
+  document.title = settings.siteTitle || DEFAULT_SETTINGS.siteTitle;
+  $("siteHeading").textContent = settings.heading || DEFAULT_SETTINGS.heading;
+  $("siteSub").textContent = settings.subtitle || DEFAULT_SETTINGS.subtitle;
+  const audio = $("musicAudio");
+  const musicUrl = safeHttpUrl(settings.musicUrl||"");
+  if(musicUrl && audio.getAttribute("src") !== musicUrl){ audio.src = musicUrl; }
+  $("musicBtn").classList.toggle("show", !!musicUrl);
+  updateCountdown();
+  updateModeBadge();
+}
+function updateModeBadge(){
+  const b = $("modeBadge");
+  if(!b) return;
+  if(settings.apiUrl){ b.textContent = "Cloud endpoint connected"; b.classList.add("live"); }
+  else { b.textContent = "Standalone mode (this device)"; b.classList.remove("live"); }
+}
+function updateCountdown(){
+  const box = $("countdownBox");
+  const target = settings.countdownTo ? Date.parse(settings.countdownTo) : NaN;
+  if(isNaN(target) || target <= Date.now()){ box.hidden = true; return; }
+  let diff = target - Date.now();
+  const d = Math.floor(diff/86400000); diff -= d*86400000;
+  const h = Math.floor(diff/3600000); diff -= h*3600000;
+  const m = Math.floor(diff/60000); diff -= m*60000;
+  const s = Math.floor(diff/1000);
+  function pad(x){ return String(x).padStart(2,"0"); }
+  box.textContent = "New Year 2027 begins in " + d + "d " + pad(h) + "h " + pad(m) + "m " + pad(s) + "s";
+  box.hidden = false;
+}
+function showCodeError(msg){ const e = $("codeErr"); e.textContent = msg; e.classList.add("show"); }
+function hideCodeError(){ $("codeErr").classList.remove("show"); }
+function setUnlockBusy(busy){
+  const btn = $("unlockBtn"), input = $("codeInput");
+  btn.disabled = busy; input.disabled = busy;
+  $("unlockLbl").textContent = busy ? "Unlocking…" : "Unlock My Gift";
+}
+function attemptUnlock(opts){
+  opts = opts || {};
+  hideCodeError();
+  const norm = normalizeCode($("codeInput").value);
+  if(!norm){ showCodeError("Please enter your secret code."); $("codeInput").focus(); return; }
+  if(!opts.preview && !$("consent").checked){
+    showCodeError("Please tick the privacy box above so we can record your visit anonymously.");
+    $("consent").focus(); return;
+  }
+  setUnlockBusy(true);
+  const wrap = $("giftWrap"), svg = $("giftSvg");
+  wrap.classList.remove("idle"); wrap.classList.add("shaking");
+  svg.classList.remove("open");
+  setTimeout(function(){
+    wrap.classList.remove("shaking");
+    const gift = findGift(norm);
+    if(!gift){
+      if(!opts.preview){ const entry = logAccess("invalid", null, norm); cloudEvent("access", { codeEntered:norm, status:entry.status, giftId:"", recipientName:"", success:false }); }
+      setUnlockBusy(false); wrap.classList.add("idle");
+      showCodeError("Oops! This gift code wasn't found. Please check your code and try again.");
+      $("codeInput").focus();
+      return;
+    }
+    const reason = giftUnavailableReason(gift);
+    if(reason){
+      if(!opts.preview){ const entry = logAccess(reason, gift, norm); cloudEvent("access", { codeEntered:norm, status:entry.status, giftId:gift.id, recipientName:gift.recipientName||"", success:false }); }
+      setUnlockBusy(false); wrap.classList.add("idle");
+      showCodeError(settings.inactiveMessage || DEFAULT_SETTINGS.inactiveMessage);
+      return;
+    }
+    if(!opts.preview){
+      gift.views = (gift.views||0) + 1;
+      gift.lastViewedAt = nowISO();
+      saveCodes();
+      const entry = logAccess("success", gift, norm);
+      cloudEvent("access", { codeEntered:norm, status:entry.status, giftId:gift.id, recipientName:gift.recipientName||"", success:true });
+    }
+    setUnlockBusy(false);
+    $("unlockLbl").textContent = "Opened";
+    svg.classList.add("open");
+    celebrate();
+    setTimeout(function(){
+      showGift(gift);
+      $("homeView").hidden = true;
+      $("revealView").hidden = false;
+      $("publicFooter").hidden = true;
+      document.body.dataset.theme = gift.theme || "midnight";
+      try { window.scrollTo({ top:0, behavior: isReducedMotion() ? "auto" : "smooth" }); } catch(e){ window.scrollTo(0,0); }
+      if(!opts.preview) setUrlGift(gift.codeDisplay);
+      const t = $("rTitle"); if(t && t.focus) { try { t.focus({ preventScroll:true }); } catch(e){} }
+    }, isReducedMotion() ? 60 : 850);
+  }, isReducedMotion() ? 60 : 1000);
+}
+function showGift(g){
+  if(!g) return;
+  currentGift = g;
+  $("rEmoji").textContent = g.emoji || "🎁";
+  $("rTo").textContent = g.recipientName ? ("For " + g.recipientName + " — a New Year gift just for you") : "A New Year gift made just for you";
+  $("rTitle").textContent = g.title || "Happy New Year 2027";
+  const msgEl = $("rMsg");
+  msgEl.textContent = "";
+  const paras = String(g.message||"").split(/\n{2}/);
+  for(const p of paras){
+    const para = document.createElement("p");
+    para.textContent = p.trim();
+    msgEl.appendChild(para);
+  }
+  const media = $("rMedia");
+  media.textContent = "";
+  const imgUrl = safeHttpUrl(g.imageUrl||"");
+  if(imgUrl){
+    const img = document.createElement("img");
+    img.src = imgUrl; img.alt = "A picture that came with your gift"; img.loading = "lazy";
+    media.appendChild(img);
+  }
+  const vidUrl = safeHttpUrl(g.videoUrl||"");
+  if(vidUrl){
+    const a = document.createElement("a");
+    a.href = vidUrl; a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.textContent = "Watch your video 🎬";
+    media.appendChild(a);
+    const br = document.createElement("br"); media.appendChild(br);
+    const sp = document.createElement("span"); sp.style.display="inline-block"; sp.style.height="10px"; media.appendChild(sp);
+  }
+  $("respondCard").hidden = false;
+  $("vName").value = ""; $("vMsg").value = "";
+  selectedReaction = ""; selectedRating = 0;
+  renderReactions(); renderStars();
+  $("respSuccess").classList.remove("show");
+  $("respPending").hidden = true;
+  $("respErr").classList.remove("show");
+  const rb = $("respBtn"); rb.disabled = false; $("respLbl").textContent = "Send reply";
+  document.body.dataset.theme = g.theme || "midnight";
+}
+const REACTIONS = [
+  { emoji:"❤️", label:"Loved it" },
+  { emoji:"🥹", label:"Emotional" },
+  { emoji:"😍", label:"Amazing" },
+  { emoji:"🎉", label:"Happy New Year" },
+  { emoji:"💖", label:"Thank you" }
+];
+function renderReactions(){
+  const row = $("reactRow");
+  row.textContent = "";
+  REACTIONS.forEach(function(r){
+    const value = r.emoji + " " + r.label;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "reaction" + (selectedReaction===value ? " sel" : "");
+    b.textContent = value;
+    b.setAttribute("aria-pressed", selectedReaction===value ? "true" : "false");
+    b.setAttribute("role","radio");
+    b.addEventListener("click", function(){
+      selectedReaction = (selectedReaction===value) ? "" : value;
+      renderReactions();
+    });
+    row.appendChild(b);
+  });
+}
+function renderStars(){
+  const row = $("rateRow");
+  row.textContent = "";
+  for(let i=1;i<=5;i++){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "star-btn" + (i<=selectedRating ? " lit" : "");
+    b.textContent = "★";
+    b.setAttribute("aria-label", "Rate " + i + (i===1 ? " star" : " stars"));
+    b.setAttribute("aria-checked", selectedRating===i ? "true" : "false");
+    b.setAttribute("role","radio");
+    (function(n){
+      b.addEventListener("click", function(){
+        selectedRating = (selectedRating===n) ? 0 : n;
+        renderStars();
+      });
+    })(i);
+    row.appendChild(b);
+  }
+}
+function resetToHome(){
+  currentGift = null;
+  $("revealView").hidden = true;
+  $("homeView").hidden = false;
+  $("publicFooter").hidden = false;
+  document.body.dataset.theme = "midnight";
+  $("giftSvg").classList.remove("open");
+  $("giftWrap").classList.add("idle");
+  $("unlockLbl").textContent = "Unlock My Gift";
+  setUrlGift(null);
+  try { window.scrollTo({ top:0, behavior:"smooth" }); } catch(e){ window.scrollTo(0,0); }
+  setTimeout(function(){ $("codeInput").focus(); }, 250);
+}
+
+/* ---------- Admin ---------- */
+function fmtDate(ts){
+  if(!ts) return "—";
+  const d = new Date(ts);
+  if(isNaN(d.getTime())) return String(ts);
+  try { return d.toLocaleString(undefined, { year:"numeric", month:"short", day:"numeric", hour:"2-digit", minute:"2-digit" }); } catch(e){ return d.toISOString(); }
+}
+function audit(action, gift, desc){
+  cloudEvent("admin", { action:action, giftId:gift?gift.id:"", code:gift?gift.codeDisplay:"", description:desc||"" });
+}
+function showAdminPanel(){
+  $("loginWrap").hidden = true;
+  $("adminPanel").hidden = false;
+  $("signOutBtn").hidden = false;
+  renderCodes(); renderResponses(); renderStats(); fillSettings(); updateQueueNote();
+}
+function hideAdminPanel(){
+  $("loginWrap").hidden = false;
+  $("adminPanel").hidden = true;
+  $("signOutBtn").hidden = true;
+}
+function switchPage(id){
+  document.querySelectorAll(".atab").forEach(function(t){ t.classList.toggle("sel", t.getAttribute("data-p")===id); });
+  document.querySelectorAll(".apage").forEach(function(p){ p.classList.toggle("show", p.id===id); });
+  if(id==="pCodes") renderCodes();
+  if(id==="pResp") renderResponses();
+  if(id==="pStats") renderStats();
+  if(id==="pSet") fillSettings();
+}
+function statusOf(g){
+  if(!g.active) return { text:"Inactive", live:false };
+  const r = giftUnavailableReason(g);
+  if(r==="expired") return { text:"Expired", live:false };
+  if(r==="limit") return { text:"View limit reached", live:false };
+  return { text:"Live", live:true };
+}
+function makeActionButton(label, act, id, danger){
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = label;
+  b.setAttribute("data-act", act); b.setAttribute("data-id", id);
+  if(danger) b.className = "danger";
+  return b;
+}
+function renderCodes(){
+  const list = $("codeList");
+  list.textContent = "";
+  const q = normalizeCode($("codeSearch").value);
+  const filtered = codes.filter(function(g){
+    if(!q) return true;
+    const hay = normalizeCode(g.codeDisplay) + " " + normalizeCode(g.recipientName||"") + " " + normalizeCode(g.title||"");
+    return hay.indexOf(q) >= 0 || (Array.isArray(g.aliases) && g.aliases.join(" ").indexOf(q)>=0);
+  });
+  if(!filtered.length){
+    const p = document.createElement("p"); p.className="small"; p.textContent = codes.length ? "No codes match your search." : "No codes yet. Create your first one in the New / edit tab.";
+    list.appendChild(p); return;
+  }
+  filtered.slice().sort(function(a,b){ return String(a.codeDisplay).localeCompare(String(b.codeDisplay)); }).forEach(function(g){
+    const card = document.createElement("div"); card.className = "gcard";
+    const row1 = document.createElement("div"); row1.className = "row1";
+    const codeEl = document.createElement("span"); codeEl.className = "code";
+    codeEl.textContent = (g.emoji ? g.emoji + " " : "") + g.codeDisplay;
+    row1.appendChild(codeEl);
+    const st = statusOf(g);
+    const badge = document.createElement("span"); badge.className = "badge" + (st.live ? " live" : "");
+    badge.textContent = st.text;
+    row1.appendChild(badge);
+    card.appendChild(row1);
+    const meta = document.createElement("p"); meta.className = "meta";
+    const bits = [];
+    bits.push("Views: " + (g.views||0) + (g.maxViews ? " / " + g.maxViews : ""));
+    if(g.recipientName) bits.push("For: " + g.recipientName);
+    if(g.expiresAt) bits.push("Expires: " + g.expiresAt);
+    if(Array.isArray(g.aliases) && g.aliases.length) bits.push("Aliases: " + g.aliases.join(", "));
+    bits.push("Updated " + fmtDate(g.updatedAt));
+    meta.textContent = bits.join(" · ");
+    card.appendChild(meta);
+    if(g.title){ const t = document.createElement("p"); t.className="meta"; t.style.color="var(--gold-bright)"; t.textContent = g.title; card.appendChild(t); }
+    const prev = document.createElement("p"); prev.className = "msgprev"; prev.textContent = g.message || "";
+    card.appendChild(prev);
+    const acts = document.createElement("div"); acts.className = "gactions";
+    acts.appendChild(makeActionButton("Copy link","copy",g.id,false));
+    acts.appendChild(makeActionButton("Preview","preview",g.id,false));
+    acts.appendChild(makeActionButton("Edit","edit",g.id,false));
+    acts.appendChild(makeActionButton(g.active ? "Disable" : "Enable","toggle",g.id,false));
+    acts.appendChild(makeActionButton("Delete","delete",g.id,true));
+    card.appendChild(acts);
+    list.appendChild(card);
+  });
+}
+function renderResponses(){
+  const list = $("respList");
+  list.textContent = "";
+  const q = String($("respSearch").value||"").trim().toLowerCase();
+  const filtered = responses.filter(function(r){
+    if(!q) return true;
+    const hay = ((r.code||"") + " " + (r.visitorName||"") + " " + (r.response||"") + " " + (r.reaction||"")).toLowerCase();
+    return hay.indexOf(q) >= 0;
+  }).slice().sort(function(a,b){ return String(b.createdAt).localeCompare(String(a.createdAt)); });
+  $("respCount").textContent = responses.length + " repl" + (responses.length===1?"y":"ies") + " saved" + (q ? " · showing " + filtered.length : "") + ".";
+  if(!filtered.length){
+    const p = document.createElement("p"); p.className="small"; p.textContent = "No replies yet. When a visitor answers a gift, it will appear here.";
+    list.appendChild(p); return;
+  }
+  filtered.forEach(function(r){
+    const box = document.createElement("div"); box.className = "resp";
+    const who = document.createElement("p"); who.className = "who";
+    let whoText = (r.visitorName || "Anonymous") + " · code " + (r.code || "—");
+    if(r.reaction) whoText += " · " + r.reaction;
+    if(r.rating) whoText += " · " + "★".repeat(Number(r.rating));
+    who.textContent = whoText;
+    box.appendChild(who);
+    const what = document.createElement("p"); what.className = "what"; what.textContent = r.response || "";
+    box.appendChild(what);
+    const when = document.createElement("p"); when.className = "when"; when.textContent = fmtDate(r.createdAt);
+    box.appendChild(when);
+    list.appendChild(box);
+  });
+}
+function dayKey(d){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+function renderStats(){
+  $("stCodes").textContent = codes.length;
+  const success = logs.filter(function(l){ return l.status==="success"; }).length;
+  const invalid = logs.filter(function(l){ return l.status==="invalid"; }).length;
+  $("stUnlocks").textContent = success;
+  $("stInvalid").textContent = invalid;
+  $("stResp").textContent = responses.length;
+  const topEl = $("topCodes");
+  const sorted = codes.slice().sort(function(a,b){ return (b.views||0)-(a.views||0); });
+  topEl.textContent = "";
+  if(!sorted.length || !(sorted[0].views>0)){
+    topEl.textContent = "No unlocks yet.";
+  } else {
+    sorted.slice(0,5).forEach(function(g, i){
+      const line = document.createElement("div");
+      line.textContent = (i+1) + ". " + g.codeDisplay + " — " + (g.views||0) + " open" + ((g.views||0)===1?"":"s");
+      topEl.appendChild(line);
+    });
+  }
+  const chart = $("dailyChart");
+  chart.textContent = "";
+  const counts = {};
+  logs.forEach(function(l){
+    if(l.status!=="success") return;
+    const d = new Date(l.timestamp);
+    if(isNaN(d.getTime())) return;
+    const k = dayKey(d);
+    counts[k] = (counts[k]||0) + 1;
+  });
+  const days = [];
+  for(let i=6;i>=0;i--){
+    const d = new Date(Date.now() - i*86400000);
+    days.push({ key:dayKey(d), date:d });
+  }
+  const max = Math.max(1, Math.max.apply(null, days.map(function(x){ return counts[x.key]||0; })));
+  days.forEach(function(x){
+    const n = counts[x.key] || 0;
+    const row = document.createElement("div"); row.className = "bar-row";
+    const lbl = document.createElement("span"); lbl.className = "lbl";
+    try { lbl.textContent = x.date.toLocaleDateString(undefined, { weekday:"short", day:"numeric", month:"short" }); } catch(e){ lbl.textContent = x.key; }
+    const track = document.createElement("div"); track.className = "bar-track";
+    const fill = document.createElement("div"); fill.className = "bar-fill";
+    fill.style.width = Math.round((n/max)*100) + "%";
+    track.appendChild(fill);
+    const num = document.createElement("span"); num.textContent = String(n);
+    row.appendChild(lbl); row.appendChild(track); row.appendChild(num);
+    chart.appendChild(row);
+  });
+  updateQueueNote();
+}
+function fillSettings(){
+  $("stApi").value = settings.apiUrl || "";
+  const keyField = $("stAdminKey");
+  keyField.value = "";
+  keyField.placeholder = settings.adminKey ? "Saved on this device — type to replace" : "Paste the shared secret that matches ADMIN_KEY";
+  $("stSite").value = settings.siteTitle || "";
+  $("stHead").value = settings.heading || "";
+  $("stSub").value = settings.subtitle || "";
+  $("stInactive").value = settings.inactiveMessage || "";
+  $("stMusic").value = settings.musicUrl || "";
+  $("stCountdown").value = settings.countdownTo || "";
+  $("stPass").value = "";
+  $("setErr").classList.remove("show");
+  $("setOk").classList.remove("show");
+}
+function resetGiftForm(){
+  editingId = null;
+  $("gfId").value = ""; $("gfCode").value = ""; $("gfName").value = ""; $("gfTitle").value = "";
+  $("gfMsg").value = ""; $("gfEmoji").value = ""; $("gfImg").value = ""; $("gfVid").value = "";
+  $("gfTheme").value = "midnight"; $("gfAliases").value = ""; $("gfExp").value = ""; $("gfMax").value = "0";
+  $("gfActive").checked = true;
+  $("gfLbl").textContent = "Save gift";
+  $("gfErr").classList.remove("show");
+}
+function fillGiftForm(g){
+  editingId = g.id;
+  $("gfId").value = g.id;
+  $("gfCode").value = g.codeDisplay || "";
+  $("gfName").value = g.recipientName || "";
+  $("gfTitle").value = g.title || "";
+  $("gfMsg").value = g.message || "";
+  $("gfEmoji").value = g.emoji || "";
+  $("gfImg").value = g.imageUrl || "";
+  $("gfVid").value = g.videoUrl || "";
+  $("gfTheme").value = g.theme || "midnight";
+  $("gfAliases").value = (g.aliases||[]).join(", ");
+  $("gfExp").value = g.expiresAt || "";
+  $("gfMax").value = String(g.maxViews || 0);
+  $("gfActive").checked = !!g.active;
+  $("gfLbl").textContent = "Save changes";
+  $("gfErr").classList.remove("show");
+}
+function csvEscape(v){
+  const s = String(v==null?"":v);
+  return "\"" + s.replace(/"/g, "\"\"") + "\"";
+}
+function downloadResponsesCsv(){
+  const header = ["Timestamp","Response ID","Secret code","Message ID","Visitor name","Response","Emoji reaction","Rating","Status"];
+  const lines = [header.join(",")];
+  responses.slice().sort(function(a,b){ return String(a.createdAt).localeCompare(String(b.createdAt)); }).forEach(function(r){
+    lines.push([r.createdAt||"", r.id||"", r.code||"", r.giftId||"", r.visitorName||"", r.response||"", r.reaction||"", r.rating||"", "saved"].map(csvEscape).join(","));
+  });
+  downloadFile("newyear2027_responses.csv", "\ufeff" + lines.join("\r\n"), "text/csv;charset=utf-8");
+  toast("CSV downloaded.");
+}
+
+/* ---------- Wiring ---------- */
+$("codeForm").addEventListener("submit", function(ev){ ev.preventDefault(); attemptUnlock({}); });
+$("giftSvg").addEventListener("click", function(){
+  if($("revealView").hidden && $("codeInput").value.trim()) attemptUnlock({});
+});
+$("giftSvg").addEventListener("keydown", function(ev){
+  if(ev.key==="Enter" || ev.key===" "){ ev.preventDefault(); if($("codeInput").value.trim()) attemptUnlock({}); else $("codeInput").focus(); }
+});
+$("adminLink").addEventListener("click", function(ev){ ev.preventDefault(); try { location.hash = "admin"; } catch(e){} route(); });
+$("backBtn").addEventListener("click", function(){ exitAdminToPublic(); });
+$("anotherBtn").addEventListener("click", function(ev){ ev.preventDefault(); resetToHome(); });
+$("againBtn").addEventListener("click", function(){ celebrate(); try { window.scrollTo({ top:0, behavior:"smooth" }); } catch(e){ window.scrollTo(0,0); } });
+$("copyLinkBtn").addEventListener("click", function(){
+  if(!currentGift){ toast("Open a gift first, then copy its link."); return; }
+  copyText(giftLinkFor(currentGift), "Gift link copied — share it anywhere.");
+});
+$("waBtn").addEventListener("click", function(){
+  if(!currentGift){ toast("Open a gift first, then share it."); return; }
+  const text = "I have a New Year 2027 gift for you 🎁 Open this link and unlock it with code " + currentGift.codeDisplay + ": " + giftLinkFor(currentGift);
+  window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+});
+$("musicBtn").addEventListener("click", function(){
+  const audio = $("musicAudio"), btn = $("musicBtn");
+  if(audio.paused){
+    const p = audio.play();
+    if(p && p.catch) p.catch(function(){ toast("Tap again to play — some browsers block the first tap."); });
+    btn.textContent = "❚❚"; btn.setAttribute("aria-label","Pause background music");
+  } else {
+    audio.pause();
+    btn.textContent = "♪"; btn.setAttribute("aria-label","Play background music");
+  }
+});
+
+$("respForm").addEventListener("submit", async function(ev){
+  ev.preventDefault();
+  const err = $("respErr");
+  err.classList.remove("show");
+  if(!currentGift){ err.textContent = "Open a gift first, then send your reply."; err.classList.add("show"); return; }
+  const text = $("vMsg").value.trim();
+  if(!text){ err.textContent = "Please write a reply first."; err.classList.add("show"); $("vMsg").focus(); return; }
+  const btn = $("respBtn");
+  btn.disabled = true; $("respLbl").textContent = "Sending…";
+  const resp = {
+    id:uid(), giftId:currentGift.id, code:currentGift.codeDisplay,
+    visitorName:$("vName").value.trim(), response:text,
+    reaction:selectedReaction || "", rating:selectedRating || null,
+    createdAt:nowISO(), sessionId:sessionId
+  };
+  let savedLocally = false;
+  try {
+    responses.push(resp);
+    saveResponses();
+    savedLocally = true;
+  } catch(e){
+    responses.pop();
+  }
+  if(!savedLocally){
+    btn.disabled = false; $("respLbl").textContent = "Send reply";
+    err.textContent = "Sorry — your reply could not be saved on this device. Please try again.";
+    err.classList.add("show");
+    return;
+  }
+  let cloudOk = true;
+  if(settings.apiUrl){
+    cloudOk = await sendEvent({
+      type:"response", timestamp:resp.createdAt, key:settings.adminKey||"",
+      id:resp.id, code:resp.code, giftId:resp.giftId, visitorName:resp.visitorName,
+      response:resp.response, reaction:resp.reaction, rating:resp.rating, status:"saved",
+      sessionId:sessionId, device:deviceType(), browser:browserType()
+    });
+  }
+  const okEl = $("respSuccess");
+  okEl.textContent = "Your response has been delivered successfully! Thank you for making this New Year even more special. ❤️";
+  okEl.classList.add("show");
+  $("respPending").hidden = cloudOk;
+  $("vName").value = ""; $("vMsg").value = "";
+  selectedReaction = ""; selectedRating = 0;
+  renderReactions(); renderStars();
+  btn.disabled = false; $("respLbl").textContent = "Send reply";
+  toast(cloudOk ? "Reply delivered. Thank you! ❤️" : "Reply saved on this device; cloud sync queued.");
+});
+
+$("loginBtn").addEventListener("click", function(){
+  const val = $("adminPass").value;
+  const err = $("loginErr");
+  if(val === (settings.adminPassword || DEFAULT_SETTINGS.adminPassword)){
+    adminAuthed = true;
+    try { sessionStorage.setItem("ny27_admin","1"); } catch(e){}
+    err.classList.remove("show");
+    $("adminPass").value = "";
+    showAdminPanel();
+    toast("Welcome back. Changes save instantly.");
+  } else {
+    err.textContent = "That password is not correct. Please try again.";
+    err.classList.add("show");
+    try { $("adminPass").select(); } catch(e){}
+  }
+});
+$("adminPass").addEventListener("keydown", function(ev){ if(ev.key==="Enter"){ ev.preventDefault(); $("loginBtn").click(); } });
+$("signOutBtn").addEventListener("click", function(){
+  adminAuthed = false;
+  try { sessionStorage.removeItem("ny27_admin"); } catch(e){}
+  hideAdminPanel();
+  toast("Signed out.");
+});
+document.querySelectorAll(".atab").forEach(function(t){
+  t.addEventListener("click", function(){ switchPage(t.getAttribute("data-p")); });
+});
+$("codeSearch").addEventListener("input", renderCodes);
+$("respSearch").addEventListener("input", renderResponses);
+$("csvBtn").addEventListener("click", downloadResponsesCsv);
+
+$("codeList").addEventListener("click", function(ev){
+  const btn = ev.target.closest ? ev.target.closest("button[data-act]") : null;
+  if(!btn) return;
+  const id = btn.getAttribute("data-id"), act = btn.getAttribute("data-act");
+  const g = codes.find(function(x){ return x.id===id; });
+  if(!g) return;
+  if(act==="copy"){ copyText(giftLinkFor(g), "Gift link for " + g.codeDisplay + " copied."); }
+  else if(act==="preview"){
+    exitAdminToPublic();
+    $("codeInput").value = g.codeDisplay;
+    $("consent").checked = true;
+    setTimeout(function(){ attemptUnlock({ preview:true }); }, 80);
+  }
+  else if(act==="edit"){ fillGiftForm(g); switchPage("pNew"); try { window.scrollTo({ top:0, behavior:"smooth" }); } catch(e){} }
+  else if(act==="toggle"){
+    g.active = !g.active; g.updatedAt = nowISO(); saveCodes();
+    audit(g.active ? "enabled" : "disabled", g, (g.active ? "Code enabled: " : "Code disabled: ") + g.codeDisplay);
+    renderCodes(); toast(g.codeDisplay + (g.active ? " is now live." : " is now disabled."));
+    if(currentGift && currentGift.id===g.id && !$("revealView").hidden) refreshOpenGift(g);
+  }
+  else if(act==="delete"){
+    if(!confirm("Delete code " + g.codeDisplay + " and its message? This cannot be undone (export a backup first if unsure).")) return;
+    codes = codes.filter(function(x){ return x.id!==id; });
+    saveCodes();
+    audit("deleted", g, "Code deleted: " + g.codeDisplay);
+    if(editingId===id) resetGiftForm();
+    if(currentGift && currentGift.id===id && !$("revealView").hidden){ resetToHome(); }
+    renderCodes(); renderStats();
+    toast("Code " + g.codeDisplay + " deleted.");
+  }
+});
+
+$("giftForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  const err = $("gfErr");
+  err.classList.remove("show");
+  const codeDisplay = $("gfCode").value.trim().toUpperCase();
+  const norm = normalizeCode(codeDisplay);
+  const msg = $("gfMsg").value.trim();
+  if(!norm){ err.textContent = "Please enter a secret code."; err.classList.add("show"); $("gfCode").focus(); return; }
+  if(!msg){ err.textContent = "Please write the personal message."; err.classList.add("show"); $("gfMsg").focus(); return; }
+  const aliases = $("gfAliases").value.split(",").map(normalizeCode).filter(function(x){ return !!x; }).filter(function(x){ return x!==norm; });
+  const clash = codes.some(function(g){
+    if(editingId && g.id===editingId) return false;
+    if(g.codeNorm===norm) return true;
+    if((g.aliases||[]).indexOf(norm)>=0) return true;
+    if(aliases.indexOf(g.codeNorm)>=0) return true;
+    return aliases.some(function(a){ return (g.aliases||[]).indexOf(a)>=0; });
+  });
+  if(clash){ err.textContent = "That code (or alias) is already used by another gift. Choose a unique code."; err.classList.add("show"); return; }
+  const isNew = !editingId;
+  let g = isNew ? null : codes.find(function(x){ return x.id===editingId; });
+  if(!isNew && !g){ err.textContent = "That gift no longer exists. Please reopen New / edit."; err.classList.add("show"); return; }
+  const maxViews = Math.max(0, parseInt($("gfMax").value||"0",10) || 0);
+  if(!g){
+    g = { id:uid(), createdAt:nowISO(), views:0 };
+    codes.push(g);
+  }
+  const oldCode = g.codeDisplay || "";
+  g.codeDisplay = codeDisplay;
+  g.codeNorm = norm;
+  g.recipientName = $("gfName").value.trim();
+  g.title = $("gfTitle").value.trim();
+  g.message = $("gfMsg").value;
+  g.emoji = $("gfEmoji").value.trim();
+  g.imageUrl = $("gfImg").value.trim();
+  g.videoUrl = $("gfVid").value.trim();
+  g.theme = $("gfTheme").value || "midnight";
+  g.aliases = aliases;
+  g.expiresAt = $("gfExp").value || "";
+  g.maxViews = maxViews;
+  g.active = $("gfActive").checked;
+  g.updatedAt = nowISO();
+  saveCodes();
+  audit(isNew ? "created" : "edited", g, (isNew ? "Code created: " : "Code updated: ") + codeDisplay + (oldCode && oldCode!==codeDisplay ? " (was " + oldCode + ")" : ""));
+  const wasOpen = currentGift && currentGift.id===g.id && !$("revealView").hidden;
+  resetGiftForm();
+  switchPage("pCodes");
+  renderCodes(); renderStats();
+  toast(isNew ? ("Gift " + codeDisplay + " created and live.") : ("Gift " + codeDisplay + " updated — visitors see it immediately."));
+  if(wasOpen) refreshOpenGift(g);
+});
+$("gfCancel").addEventListener("click", function(){ resetGiftForm(); switchPage("pCodes"); });
+
+$("setForm").addEventListener("submit", async function(ev){
+  ev.preventDefault();
+  const err = $("setErr"), okEl = $("setOk");
+  err.classList.remove("show"); okEl.classList.remove("show");
+  const newPass = $("stPass").value;
+  if(newPass && newPass.length < 6){ err.textContent = "Admin password must be at least 6 characters."; err.classList.add("show"); return; }
+  settings.apiUrl = $("stApi").value.trim();
+  const keyVal = $("stAdminKey").value.trim();
+  if(keyVal) settings.adminKey = keyVal;
+  settings.siteTitle = $("stSite").value.trim() || DEFAULT_SETTINGS.siteTitle;
+  settings.heading = $("stHead").value || DEFAULT_SETTINGS.heading;
+  settings.subtitle = $("stSub").value || DEFAULT_SETTINGS.subtitle;
+  settings.inactiveMessage = $("stInactive").value.trim() || DEFAULT_SETTINGS.inactiveMessage;
+  settings.musicUrl = $("stMusic").value.trim();
+  settings.countdownTo = $("stCountdown").value.trim();
+  if(settings.countdownTo && isNaN(Date.parse(settings.countdownTo))){
+    err.textContent = "Countdown date was not understood. Use a format like 2027-01-01T00:00:00.";
+    err.classList.add("show"); return;
+  }
+  if(newPass) settings.adminPassword = newPass;
+  saveSettings();
+  applySettings();
+  $("stPass").value = "";
+  audit("settings_updated", null, "Site settings updated" + (settings.apiUrl ? " with cloud endpoint connected" : " (standalone mode)"));
+  okEl.textContent = settings.apiUrl ? "Settings saved. Cloud recording is connected — new visits and replies will be written to your Google Sheet." : "Settings saved. You are in standalone mode on this device; connect the Apps Script URL above to record into Google Sheets.";
+  okEl.classList.add("show");
+  await processOutbox();
+  updateQueueNote();
+  toast("Settings saved.");
+});
+$("copyGsBtn").addEventListener("click", function(){ copyText($("gsPre").textContent, "Apps Script code copied."); });
+$("exportBtn").addEventListener("click", function(){
+  const data = { app:"A Little Gift for You — New Year 2027", exportedAt:nowISO(), codes:codes, responses:responses, logs:logs, settings:Object.assign({}, settings, { adminPassword:undefined }) };
+  downloadFile("newyear2027_backup.json", JSON.stringify(data, null, 2), "application/json");
+  toast("Backup downloaded.");
+});
+$("importBtn").addEventListener("click", function(){ $("importFile").click(); });
+$("importFile").addEventListener("change", function(){
+  const file = $("importFile").files && $("importFile").files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(){
+    try {
+      const data = JSON.parse(String(reader.result||""));
+      if(!data || !Array.isArray(data.codes)) throw new Error("bad file");
+      if(!confirm("Import this backup? It replaces the codes, replies and logs currently on this device.")) return;
+      codes = data.codes;
+      responses = Array.isArray(data.responses) ? data.responses : [];
+      logs = Array.isArray(data.logs) ? data.logs : [];
+      if(data.settings && typeof data.settings==="object"){
+        const keepPass = settings.adminPassword;
+        settings = Object.assign({}, DEFAULT_SETTINGS, data.settings);
+        if(keepPass) settings.adminPassword = keepPass;
+        saveSettings();
+      }
+      saveCodes(); saveResponses(); saveLogs();
+      applySettings(); renderCodes(); renderResponses(); renderStats(); fillSettings();
+      if(currentGift && !$("revealView").hidden){ const g = findGift(currentGift.codeNorm); if(g) showGift(g); }
+      toast("Backup imported.");
+    } catch(e){
+      toast("That file could not be imported. Please choose a backup exported from this site.");
+    }
+    $("importFile").value = "";
+  };
+  reader.readAsText(file);
+});
+$("resetBtn").addEventListener("click", function(){
+  if(!confirm("Reset all demo data on this device (codes, replies, logs and settings) back to the starter gifts?")) return;
+  [KEYS.codes, KEYS.responses, KEYS.logs, KEYS.settings, KEYS.outbox].forEach(storeDel);
+  BUILTIN_FLAGS.forEach(storeDel);
+  codes = seedCodes(); responses = []; logs = []; outbox = [];
+  settings = Object.assign({}, DEFAULT_SETTINGS);
+  saveCodes(); saveResponses(); saveLogs(); saveSettings(); saveOutbox();
+  applySettings(); resetGiftForm(); renderCodes(); renderResponses(); renderStats(); fillSettings();
+  toast("Demo data reset. Starter codes are live.");
+});
+
+/* ---------- Live updates on an already-open gift ---------- */
+function refreshOpenGift(g){
+  const inner = $("revealInner");
+  if(!g){ resetToHome(); return; }
+  const reason = giftUnavailableReason(g);
+  if(reason !== null){
+    const msgEl = $("rMsg");
+    msgEl.textContent = "";
+    const p = document.createElement("p");
+    p.textContent = settings.inactiveMessage || DEFAULT_SETTINGS.inactiveMessage;
+    msgEl.appendChild(p);
+    $("rTitle").textContent = "This gift has changed";
+    $("respondCard").hidden = true;
+    $("rMedia").textContent = "";
+  } else {
+    showGift(g);
+  }
+  if(inner){ inner.style.animation = "none"; void inner.offsetWidth; inner.style.animation = ""; }
+}
+window.addEventListener("storage", function(e){
+  if(e.key === KEYS.codes){
+    const c = parseJSON(storeGet(KEYS.codes), null);
+    if(Array.isArray(c)){
+      const before = currentGift ? currentGift.updatedAt : "";
+      codes = c;
+      if(currentGift && !$("revealView").hidden){
+        const fresh = findGift(currentGift.codeNorm);
+        if(fresh && fresh.updatedAt !== before) refreshOpenGift(fresh);
+        else if(!fresh) refreshOpenGift(null);
+      }
+      if(!$("adminView").hidden){ renderCodes(); renderStats(); }
+    }
+  }
+  if(e.key === KEYS.responses){
+    const r = parseJSON(storeGet(KEYS.responses), []);
+    if(Array.isArray(r)){ responses = r; if(!$("adminView").hidden){ renderResponses(); renderStats(); } }
+  }
+  if(e.key === KEYS.logs){
+    const l = parseJSON(storeGet(KEYS.logs), []);
+    if(Array.isArray(l)){ logs = l; if(!$("adminView").hidden) renderStats(); }
+  }
+  if(e.key === KEYS.settings){
+    const s = parseJSON(storeGet(KEYS.settings), null);
+    if(s && typeof s==="object"){ settings = Object.assign({}, DEFAULT_SETTINGS, s); applySettings(); }
+  }
+});
+window.addEventListener("hashchange", route);
+window.addEventListener("online", function(){ processOutbox(); });
+window.addEventListener("resize", sizeCanvases);
+function route(){
+  const isAdmin = (location.hash||"").indexOf("#admin")===0;
+  $("adminView").hidden = !isAdmin;
+  $("adminFooter").hidden = !isAdmin;
+  $("publicView").hidden = isAdmin;
+  $("publicFooter").hidden = isAdmin || !$("revealView").hidden;
+  if(isAdmin){
+    document.body.dataset.theme = "midnight";
+    if(adminAuthed) showAdminPanel(); else hideAdminPanel();
+    setTimeout(function(){ const p = $("adminPass"); if(p && !adminAuthed) p.focus(); }, 200);
+  } else {
+    const code = giftFromUrl();
+    if(code){
+      const inp = $("codeInput");
+      if(document.activeElement !== inp) inp.value = normalizeCode(code);
+    }
+  }
+}
+function exitAdminToPublic(){
+  try { location.hash = ""; } catch(e){}
+  route();
+  try { window.scrollTo(0,0); } catch(e){}
+}
+
+/* ---------- Init ---------- */
+loadState();
+$("gsPre").textContent = ($("gsSnippetSrc").textContent || "").trim();
+applySettings();
+renderReactions();
+renderStars();
+sizeCanvases();
+requestAnimationFrame(starLoop);
+setInterval(updateCountdown, 1000);
+const urlCode = giftFromUrl();
+if(urlCode){
+  $("codeInput").value = normalizeCode(urlCode);
+  setTimeout(function(){ toast("Your gift code is ready — tap Unlock My Gift."); }, 400);
+}
+route();
+processOutbox();
+</script>
+</body>
+</html>
